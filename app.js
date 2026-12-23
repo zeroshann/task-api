@@ -2,6 +2,7 @@
 const express = require("express");
 
 const app = express();
+app.use(express.json());
 const PORT = 3000;
 
 // STAGE 2: Our temporary database
@@ -57,6 +58,28 @@ app.get("/tasks/:id", (req, res) => {
     }
 
     res.json(task);
+});
+
+// STAGE 3: Create a new task
+app.post("/tasks", (req, res) => {
+    const title = req.body?.title;
+
+    if (!title || typeof title !== "string" || title.trim() === "") {
+        return res.status(400).json({
+            error: "Title is required and must be a non-empty string"
+        });
+    }
+
+    const nextId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+
+    const newTask = {
+        id: nextId,
+        title: title.trim(),
+        done: false
+    };
+
+    tasks.push(newTask);
+    res.status(201).json(newTask);
 });
 
 // Start the server

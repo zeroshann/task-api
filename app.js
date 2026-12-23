@@ -1,5 +1,6 @@
-
 const express = require("express");
+const swaggerUi = require("swagger-ui-express");
+const openapiDocument = require("./openapi.json");
 
 const app = express();
 app.use(express.json());
@@ -136,7 +137,10 @@ app.delete("/tasks/:id", (req, res) => {
 
     tasks.splice(index, 1);
     res.status(204).send();
-});
+}); 
+
+// STAGE 5: Swagger UI docs
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapiDocument));
 
 // Start the server
 app.listen(PORT, () => {
